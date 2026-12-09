@@ -1,3 +1,9 @@
 from django.contrib import admin
+from . import models
 
-# Register your models here.
+
+admin.site.register(models.Company)
+admin.site.register(models.Help)
+admin.site.register(models.Shop)
+admin.site.register(models.SocialMedia)
+admin.site.register(models.Footer)

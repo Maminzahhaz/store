@@ -145,25 +145,25 @@
               <ul class="gallery__thumbs" role="tablist" aria-label="Product images">
                 <li>
                   <button class="gallery__thumb is-active" type="button" role="tab" aria-selected="true"
-                    data-thumb data-full="img/product-headphones.jpg">
+                    data-thumb data-full="{% static "img/product-headphones.jpg" %}">
                     <img src="{% static "img/product-headphones.jpg" %}" width="80" height="80" loading="lazy" alt="Front view of the Aurora headphones">
                   </button>
                 </li>
                 <li>
                   <button class="gallery__thumb" type="button" role="tab" aria-selected="false"
-                    data-thumb data-full="img/product-headphones-2.jpg">
+                    data-thumb data-full="{% static "img/product-headphones-2.jpg" %}">
                     <img src="{% static "img/product-headphones-2.jpg" %}" width="80" height="80" loading="lazy" alt="Side profile of the Aurora headphones">
                   </button>
                 </li>
                 <li>
                   <button class="gallery__thumb" type="button" role="tab" aria-selected="false"
-                    data-thumb data-full="img/product-headphones-3.jpg">
-                    <img src="img/product-headphones-3.jpg" width="80" height="80" loading="lazy" alt="Aurora headphones folded flat in the carry case">
+                    data-thumb data-full="{% static "img/product-headphones-3.jpg" %}">
+                    <img src="{% static "img/product-headphones-3.jpg" %}" width="80" height="80" loading="lazy" alt="Aurora headphones folded flat in the carry case">
                   </button>
                 </li>
                 <li>
                   <button class="gallery__thumb" type="button" role="tab" aria-selected="false"
-                    data-thumb data-full="img/product-headphones-4.jpg">
+                    data-thumb data-full="{% static "img/product-headphones-4.jpg" %}">
                     <img src="{% static "img/product-headphones-4.jpg" %}" width="80" height="80" loading="lazy" alt="Close-up of the memory-foam ear cushions">
                   </button>
                 </li>
@@ -340,7 +340,7 @@
               <div class="pcard__media">
                 <span class="badge-emp badge-emp--best">Bestseller</span>
                 <a href="product.html" class="pcard__imglink"><img src="{% static "img/product-watch.jpg" %}" width="300" height="300" loading="lazy" alt="PulseFit fitness smart watch with a black band"></a>
-                <button class="pcard__quick" type="button" data-add-to-cart data-id="pulsefit" data-name="PulseFit Smart Watch" data-price="89.00" data-img="img/product-watch.jpg">Quick add</button>
+                <button class="pcard__quick" type="button" data-add-to-cart data-id="pulsefit" data-name="PulseFit Smart Watch" data-price="89.00" data-img="{% static "img/product-watch.jpg" %}">Quick add</button>
               </div>
               <div class="pcard__body">
                 <span class="pcard__cat">Electronics</span>
@@ -352,7 +352,7 @@
             <article class="pcard">
               <div class="pcard__media">
                 <a href="product.html" class="pcard__imglink"><img src="{% static "img/best-speaker.jpg" %}" width="300" height="300" loading="lazy" alt="Portable Bluetooth speaker in forest green"></a>
-                <button class="pcard__quick" type="button" data-add-to-cart data-id="boom-mini" data-name="Boom Mini Speaker" data-price="45.00" data-img="img/best-speaker.jpg">Quick add</button>
+                <button class="pcard__quick" type="button" data-add-to-cart data-id="boom-mini" data-name="Boom Mini Speaker" data-price="45.00" data-img="{% static "img/best-speaker.jpg" %}">Quick add</button>
               </div>
               <div class="pcard__body">
                 <span class="pcard__cat">Electronics</span>
@@ -365,7 +365,7 @@
               <div class="pcard__media">
                 <span class="badge-emp badge-emp--sale">Deal</span>
                 <a href="product.html" class="pcard__imglink"><img src="{% static "img/deal-earbuds.jpg" %}" width="300" height="300" loading="lazy" alt="Orbit Pro wireless earbuds with charging case"></a>
-                <button class="pcard__quick" type="button" data-add-to-cart data-id="orbit-pro" data-name="Orbit Pro Wireless Earbuds" data-price="59.00" data-img="img/deal-earbuds.jpg">Quick add</button>
+                <button class="pcard__quick" type="button" data-add-to-cart data-id="orbit-pro" data-name="Orbit Pro Wireless Earbuds" data-price="59.00" data-img="{% static "img/deal-earbuds.jpg" %}">Quick add</button>
               </div>
               <div class="pcard__body">
                 <span class="pcard__cat">Electronics</span>
@@ -378,7 +378,7 @@
               <div class="pcard__media">
                 <span class="badge-emp badge-emp--new">New</span>
                 <a href="product.html" class="pcard__imglink"><img src="{% static "img/best-keyboard.jpg" %}" width="300" height="300" loading="lazy" alt="Compact mechanical keyboard in white and grey"></a>
-                <button class="pcard__quick" type="button" data-add-to-cart data-id="clack-kb" data-name="Clack Mechanical Keyboard" data-price="79.00" data-img="img/best-keyboard.jpg">Quick add</button>
+                <button class="pcard__quick" type="button" data-add-to-cart data-id="clack-kb" data-name="Clack Mechanical Keyboard" data-price="79.00" data-img="{% static "img/best-keyboard.jpg" %}">Quick add</button>
               </div>
               <div class="pcard__body">
                 <span class="pcard__cat">Electronics</span>
