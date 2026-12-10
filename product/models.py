@@ -3,7 +3,7 @@ from django.db import models
 
 
 class Category(models.Model):
-    name = models.CharField(max_length = 150)
+    title = models.CharField(max_length = 150)
     created_at = models.DateTimeField(auto_now = True)
     updated_at = models.DateTimeField(auto_now = True)
 
@@ -16,7 +16,7 @@ class Category(models.Model):
 
 class Product(models.Model):
     categories = models.ManyToManyField(Category,related_name = "categories")
-    name = models.CharField(max_length = 150)
+    title = models.CharField(max_length = 150)
     description = models.TextField()
     number_of_products = models.PositiveIntegerField()
     color = models.CharField(max_length = 60)

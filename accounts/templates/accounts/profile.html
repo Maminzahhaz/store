@@ -1,0 +1,393 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>پروفایل من | Emporium</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/vendor/bootstrap.min.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/profile.css' %}">
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="profile-header">
+            <div>
+                <span class="eyebrow">MY ACCOUNT</span>
+                <h2>حساب کاربری من</h2>
+                <p>مدیریت اطلاعات شخصی و سفارش‌های شما</p>
+            </div>
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+
+                <aside class="profile-sidebar">
+
+                    <div class="user-avatar">
+
+                        {% if request.user.profile_image %}
+                            <img src="{{ request.user.profile_image.url }}"
+                                 alt="Profile">
+                        {% else %}
+                            <div class="avatar-placeholder">
+                                {{ request.user.username|first|upper }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <h5>
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </h5>
+
+                    <p>{{ request.user.email }}</p>
+
+                    <div class="sidebar-divider"></div>
+
+                    <nav class="profile-nav">
+
+                        <a href="#personal-info" class="nav-item active">
+                            <span>01</span>
+                            اطلاعات حساب
+                        </a>
+
+                        <a href="#password-section" class="nav-item">
+                            <span>02</span>
+                            تغییر رمز عبور
+                        </a>
+
+                        <a href="#cart-section" class="nav-item">
+                            <span>03</span>
+                            سبد خرید
+                        </a>
+
+                    </nav>
+
+                </aside>
+
+            </div>
+
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+
+
+                <!-- Personal Information -->
+                <section class="content-card" id="personal-info">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="section-label">PERSONAL DETAILS</span>
+                            <h4>اطلاعات شخصی</h4>
+                            <p>اطلاعات حساب کاربری شما</p>
+                        </div>
+
+                        <button type="button"
+                                class="edit-btn"
+                                onclick="toggleEdit()">
+                            ویرایش اطلاعات
+                        </button>
+
+                    </div>
+
+
+                    <!-- Display Mode -->
+                    <div id="profile-display">
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <span>نام</span>
+                                    <strong>{{ request.user.first_name|default:"—" }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <span>نام خانوادگی</span>
+                                    <strong>{{ request.user.last_name|default:"—" }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <span>نام کاربری</span>
+                                    <strong>{{ request.user.username }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <span>ایمیل</span>
+                                    <strong>{{ request.user.email }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <span>شماره تلفن</span>
+                                    <strong>{{ request.user.phone_number|default:"—" }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <span>آدرس</span>
+                                    <strong>{{ request.user.address|default:"—" }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="info-item profile-image-info">
+                                    <span>عکس پروفایل</span>
+
+                                    {% if request.user.profile_image %}
+                                        <img src="{{ request.user.profile_image.url }}"
+                                             alt="Profile">
+                                    {% else %}
+                                        <strong>عکسی ثبت نشده است</strong>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Edit Mode -->
+                    <div id="profile-edit" hidden>
+
+                        <form method="POST" enctype="multipart/form-data">
+
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                   name="form_type"
+                                   value="profile">
+
+                            {% for field in profile_form %}
+
+                                <div class="form-group">
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% for error in field.errors %}
+                                        <small class="error-text">
+                                            {{ error }}
+                                        </small>
+                                    {% endfor %}
+                                </div>
+
+                            {% endfor %}
+
+                            <div class="form-actions">
+
+                                <button type="submit" class="primary-btn">
+                                    ذخیره تغییرات
+                                </button>
+
+                                <button type="button"
+                                        class="cancel-btn"
+                                        onclick="toggleEdit()">
+                                    انصراف
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- Password -->
+                <section class="content-card" id="password-section">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="section-label">SECURITY</span>
+                            <h4>امنیت حساب</h4>
+                            <p>برای امنیت بیشتر، رمز عبور خود را به‌روز نگه دارید.</p>
+                        </div>
+
+                    </div>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="form_type"
+                               value="password">
+
+                        {% for field in password_form %}
+
+                            <div class="form-group">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="error-text">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        {% for error in password_form.non_field_errors %}
+                            <small class="error-text">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                        <button type="submit" class="primary-btn">
+                            تغییر رمز عبور
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+
+                <!-- Shopping Cart -->
+                <section class="content-card" id="cart-section">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="section-label">YOUR CART</span>
+                            <h4>سبد خرید من</h4>
+                            <p>محصولات انتخاب‌شده توسط شما</p>
+                        </div>
+
+                    </div>
+
+
+                    {% if cart_items %}
+
+                        <div class="table-responsive">
+
+                            <table class="table cart-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>محصول</th>
+                                        <th>قیمت</th>
+                                        <th>تعداد</th>
+                                        <th>مجموع</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for item in cart_items %}
+
+                                        <tr>
+
+                                            <td>
+                                                <div class="cart-product">
+
+                                                    {% if item.product.image %}
+                                                        <img src="{{ item.product.image.url }}"
+                                                             alt="{{ item.product.name }}">
+                                                    {% endif %}
+
+                                                    <span>
+                                                        {{ item.product.name }}
+                                                    </span>
+
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                {{ item.product.price }}
+                                            </td>
+
+                                            <td>{{ item.quantity }}</td>
+
+                                            <td>
+                                                {{ item.get_total_price }}
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="empty-cart">
+
+                            <h5>سبد خرید شما خالی است!</h5>
+
+                            <p>
+                                هنوز محصولی به سبد خرید خود اضافه نکرده‌اید.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    function toggleEdit() {
+
+        const display = document.getElementById('profile-display');
+        const edit = document.getElementById('profile-edit');
+
+        display.hidden = !display.hidden;
+        edit.hidden = !edit.hidden;
+
+    }
+</script>
+
+</body>
+</html>

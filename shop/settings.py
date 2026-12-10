@@ -40,7 +40,9 @@ INSTALLED_APPS = [
     
     # developer apps
     'home.apps.HomeConfig',
+    'accounts.apps.AccountsConfig',
     'product.apps.ProductConfig',
+    'django_cleanup.apps.CleanupConfig',
 ]
 
 MIDDLEWARE = [
@@ -87,6 +89,7 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -123,3 +126,6 @@ STATICFILES_DIRS = [os.path.join("static/")]
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = os.path.join("media/")
+
+# rewriting model user by developer
+AUTH_USER_MODEL = 'accounts.User'

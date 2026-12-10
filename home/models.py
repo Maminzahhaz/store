@@ -20,7 +20,7 @@ class Help(models.Model):
 class Shop(models.Model):
     title = models.CharField(max_length = 150)
     
-    def __Str__(self):
+    def __str__(self):
         return f"{self.title}"
 
 class SocialMedia(models.Model):
@@ -38,5 +38,5 @@ class Footer(models.Model):
     shops = models.ForeignKey(Shop, related_name = "shops", on_delete = models.DO_NOTHING)
     socialmedias = models.ForeignKey(SocialMedia, related_name = "socialmedias", on_delete = models.DO_NOTHING)
     
-    def __Str__(self):
+    def __str__(self):
         return f" {self.Company_name} : {self.adverting_text[:60]}"

@@ -1,0 +1,98 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Emporium</title>
+
+    <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            <span class="brand-icon">E</span>
+            <span>Emporium</span>
+        </div>
+
+        <div class="login-heading">
+            <h1>Welcome to Emporium!</h1>
+            <p>Sign up to continue shopping with us.</p>
+        </div>
+
+        <form method="POST" class="login-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            <div class="login-options">
+                <label class="remember">
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+
+                <a href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign up
+            </button>
+        </form>
+
+        <div class="login-footer">
+            Do you have an account?
+            <a href="#">Log in to your account</a>
+        </div>
+
+        <div class="back-home">
+            <a href="/">← Back to homepage</a>
+        </div>
+
+    </div>
+
+    <div class="login-decoration">
+        <div class="decoration-content">
+            <span class="decoration-label">EMPORIUM STORE</span>
+            <h2>Everything you need, all in one place.</h2>
+            <p>
+                Discover amazing products, explore new collections
+                and enjoy a better shopping experience.
+            </p>
+            <div class="decoration-line"></div>
+            <span class="decoration-bottom">SHOP SMART. LIVE BETTER.</span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
