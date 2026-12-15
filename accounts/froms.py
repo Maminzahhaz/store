@@ -6,7 +6,7 @@ class LoginForm(forms.ModelForm):
     
     class Meta:
         model = User
-        fields = ["username", "email", "password", "phone_number"]
+        fields = ["username", "password",]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -16,20 +16,20 @@ class LoginForm(forms.ModelForm):
         'placeholder': 'Enter your username'
         })
         
-        self.fields['email'].widget.attrs.update({
-        'class': 'form-control',
-        'placeholder': 'Enter your email'
-        })
+        # self.fields['email'].widget.attrs.update({
+        # 'class': 'form-control',
+        # 'placeholder': 'Enter your email'
+        # })
         
         self.fields['password'].widget.attrs.update({
         'class': 'form-control',
         'placeholder': 'Enter your password'
         })
         
-        self.fields['phone_number'].widget.attrs.update({
-        'class': 'form-control',
-        'placeholder': 'Enter your phone number'
-        })
+        # self.fields['phone_number'].widget.attrs.update({
+        # 'class': 'form-control',
+        # 'placeholder': 'Enter your phone number'
+        # })
 
 
 class RegisterForm(forms.ModelForm):
@@ -38,7 +38,7 @@ class RegisterForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["username","first_name", "last_name", "email", "password"]
+        fields = ["username", "email", "password"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -48,15 +48,15 @@ class RegisterForm(forms.ModelForm):
         'placeholder': 'Enter your username'
         })
 
-        self.fields['first_name'].widget.attrs.update({
-        'class': 'form-control',
-        'placeholder': 'Enter your firstname'
-        })
+        # self.fields['first_name'].widget.attrs.update({
+        # 'class': 'form-control',
+        # 'placeholder': 'Enter your firstname'
+        # })
         
-        self.fields['last_name'].widget.attrs.update({
-        'class': 'form-control',
-        'placeholder': 'Enter your lastname'
-        })
+        # self.fields['last_name'].widget.attrs.update({
+        # 'class': 'form-control',
+        # 'placeholder': 'Enter your lastname'
+        # })
         
         self.fields['email'].widget.attrs.update({
         'class': 'form-control',

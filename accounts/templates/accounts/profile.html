@@ -2,13 +2,13 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>پروفایل من | Emporium</title>
+    <title>My Profile | Emporium</title>
 
     <link rel="stylesheet"
           href="{% static 'css/vendor/bootstrap.min.css' %}">
@@ -27,11 +27,10 @@
         <div class="profile-header">
             <div>
                 <span class="eyebrow">MY ACCOUNT</span>
-                <h2>حساب کاربری من</h2>
-                <p>مدیریت اطلاعات شخصی و سفارش‌های شما</p>
+                <h2>My Account</h2>
+                <p>Manage your personal information and orders.</p>
             </div>
         </div>
-
 
         <div class="row g-4">
 
@@ -65,17 +64,17 @@
 
                         <a href="#personal-info" class="nav-item active">
                             <span>01</span>
-                            اطلاعات حساب
+                            Account Information
                         </a>
 
                         <a href="#password-section" class="nav-item">
                             <span>02</span>
-                            تغییر رمز عبور
+                            Change Password
                         </a>
 
                         <a href="#cart-section" class="nav-item">
                             <span>03</span>
-                            سبد خرید
+                            Shopping Cart
                         </a>
 
                     </nav>
@@ -84,10 +83,8 @@
 
             </div>
 
-
             <!-- Main Content -->
             <div class="col-lg-9">
-
 
                 <!-- Personal Information -->
                 <section class="content-card" id="personal-info">
@@ -96,18 +93,17 @@
 
                         <div>
                             <span class="section-label">PERSONAL DETAILS</span>
-                            <h4>اطلاعات شخصی</h4>
-                            <p>اطلاعات حساب کاربری شما</p>
+                            <h4>Personal Information</h4>
+                            <p>Your account information.</p>
                         </div>
 
                         <button type="button"
                                 class="edit-btn"
                                 onclick="toggleEdit()">
-                            ویرایش اطلاعات
+                            Edit Information
                         </button>
 
                     </div>
-
 
                     <!-- Display Mode -->
                     <div id="profile-display">
@@ -116,55 +112,55 @@
 
                             <div class="col-md-6">
                                 <div class="info-item">
-                                    <span>نام</span>
+                                    <span>First Name</span>
                                     <strong>{{ request.user.first_name|default:"—" }}</strong>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="info-item">
-                                    <span>نام خانوادگی</span>
+                                    <span>Last Name</span>
                                     <strong>{{ request.user.last_name|default:"—" }}</strong>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="info-item">
-                                    <span>نام کاربری</span>
+                                    <span>Username</span>
                                     <strong>{{ request.user.username }}</strong>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="info-item">
-                                    <span>ایمیل</span>
+                                    <span>Email Address</span>
                                     <strong>{{ request.user.email }}</strong>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="info-item">
-                                    <span>شماره تلفن</span>
+                                    <span>Phone Number</span>
                                     <strong>{{ request.user.phone_number|default:"—" }}</strong>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="info-item">
-                                    <span>آدرس</span>
+                                    <span>Address</span>
                                     <strong>{{ request.user.address|default:"—" }}</strong>
                                 </div>
                             </div>
 
                             <div class="col-12">
                                 <div class="info-item profile-image-info">
-                                    <span>عکس پروفایل</span>
+                                    <span>Profile Picture</span>
 
                                     {% if request.user.profile_image %}
                                         <img src="{{ request.user.profile_image.url }}"
                                              alt="Profile">
                                     {% else %}
-                                        <strong>عکسی ثبت نشده است</strong>
+                                        <strong>No profile picture uploaded.</strong>
                                     {% endif %}
                                 </div>
                             </div>
@@ -172,7 +168,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- Edit Mode -->
                     <div id="profile-edit" hidden>
@@ -206,13 +201,13 @@
                             <div class="form-actions">
 
                                 <button type="submit" class="primary-btn">
-                                    ذخیره تغییرات
+                                    Save Changes
                                 </button>
 
                                 <button type="button"
                                         class="cancel-btn"
                                         onclick="toggleEdit()">
-                                    انصراف
+                                    Cancel
                                 </button>
 
                             </div>
@@ -223,8 +218,6 @@
 
                 </section>
 
-
-
                 <!-- Password -->
                 <section class="content-card" id="password-section">
 
@@ -232,8 +225,8 @@
 
                         <div>
                             <span class="section-label">SECURITY</span>
-                            <h4>امنیت حساب</h4>
-                            <p>برای امنیت بیشتر، رمز عبور خود را به‌روز نگه دارید.</p>
+                            <h4>Account Security</h4>
+                            <p>For better security, keep your password up to date.</p>
                         </div>
 
                     </div>
@@ -273,14 +266,12 @@
                         {% endfor %}
 
                         <button type="submit" class="primary-btn">
-                            تغییر رمز عبور
+                            Change Password
                         </button>
 
                     </form>
 
                 </section>
-
-
 
                 <!-- Shopping Cart -->
                 <section class="content-card" id="cart-section">
@@ -289,12 +280,11 @@
 
                         <div>
                             <span class="section-label">YOUR CART</span>
-                            <h4>سبد خرید من</h4>
-                            <p>محصولات انتخاب‌شده توسط شما</p>
+                            <h4>My Shopping Cart</h4>
+                            <p>Products you have selected.</p>
                         </div>
 
                     </div>
-
 
                     {% if cart_items %}
 
@@ -304,10 +294,10 @@
 
                                 <thead>
                                     <tr>
-                                        <th>محصول</th>
-                                        <th>قیمت</th>
-                                        <th>تعداد</th>
-                                        <th>مجموع</th>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
                                     </tr>
                                 </thead>
 
@@ -356,10 +346,10 @@
 
                         <div class="empty-cart">
 
-                            <h5>سبد خرید شما خالی است!</h5>
+                            <h5>Your shopping cart is empty!</h5>
 
                             <p>
-                                هنوز محصولی به سبد خرید خود اضافه نکرده‌اید.
+                                You haven't added any products to your shopping cart yet.
                             </p>
 
                         </div>
@@ -376,7 +366,6 @@
 
 </div>
 
-
 <script>
     function toggleEdit() {
 
@@ -391,3 +380,4 @@
 
 </body>
 </html>
+

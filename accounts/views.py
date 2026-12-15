@@ -18,5 +18,6 @@ class RegisterView(FormView):
 
 
 class ProfileView(View):
+    
     def get(self, request):
         return render(request, "accounts/profile.html", {})

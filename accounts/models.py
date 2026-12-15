@@ -10,3 +10,5 @@ class User(AbstractUser):
         null=True,
         blank=True
     )
+
+    user_image = models.ImageField(upload_to = "users", blank=True, null=True)

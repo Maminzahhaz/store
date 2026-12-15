@@ -271,11 +271,9 @@
 
           <div class="filters" role="tablist" aria-label="Filter products by category">
             <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter" data-filter="electronics" role="tab" aria-selected="false">Electronics</button>
-            <button class="filter" data-filter="home" role="tab" aria-selected="false">Home &amp; Living</button>
-            <button class="filter" data-filter="fashion" role="tab" aria-selected="false">Fashion</button>
-            <button class="filter" data-filter="sports" role="tab" aria-selected="false">Sports</button>
-            <button class="filter" data-filter="beauty" role="tab" aria-selected="false">Beauty</button>
+            {% for category in categories %}
+            <button class="filter" data-filter=" {{category.title}} " role="tab" aria-selected="false">{{category.title}}</button>
+            {% endfor %}
           </div>
 
           <div class="pgrid" data-products>
