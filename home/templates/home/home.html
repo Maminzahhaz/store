@@ -1,95 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script>document.documentElement.classList.add('js')</script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Emporium &mdash; Free Bootstrap 5 E-commerce Template by uiCookies</title>
-    <meta name="description" content="Emporium is a free multi-category e-commerce website template built on Bootstrap 5 — product grid, filtering, slide-in cart, countdown deals, and a full product page. jQuery-free.">
-    <meta name="theme-color" content="#0c6b58">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="{% static "css/vendor/bootstrap.min.css" %}">
-    <link rel="stylesheet" href="{% static "css/style.css" %}">
-  </head>
-  <body>
-
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Announcement bar -->
-    <div class="announce" role="region" aria-label="Store announcements">
-      <div class="container announce__inner">
-        <p class="announce__msg"><span aria-hidden="true">✦</span> Free shipping on orders over <strong>$49</strong> — Summer Sale ends soon</p>
-        <div class="announce__links">
-          <a href="#">Track order</a>
-          <a href="#">Help</a>
-          <span class="announce__cc" aria-label="Currency">USD $</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Header / Navbar -->
-    <header class="site-header" id="site-header">
-      <div class="container">
-        <nav class="navbar navbar-expand-lg emp-nav" aria-label="Main navigation">
-          <a class="navbar-brand emp-brand" href="index.html" aria-label="Emporium home">
-            <span class="emp-brand__mark" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 8h18l-1.6 9.2a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6L4 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M9 8V6.5a4 4 0 0 1 8 0V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="emp-brand__name">Emporium</span>
-          </a>
-
-          <!-- Search (desktop) -->
-          <form class="emp-search" role="search" aria-label="Search products">
-            <label for="q" class="visually-hidden">Search products</label>
-            <input id="q" type="search" class="emp-search__input" placeholder="Search for products, brands and more…" autocomplete="off">
-            <button type="submit" class="emp-search__btn" aria-label="Search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </form>
-
-          <div class="emp-nav__actions">
-            <a href="#" class="emp-iconlink" aria-label="Wishlist">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.35-9.2-8.3C1.1 8.4 2.6 5 6 5c2 0 3.2 1.2 4 2.3C10.8 6.2 12 5 14 5c3.4 0 4.9 3.4 3.2 6.7C19 15.65 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              <span class="visually-hidden">Wishlist</span>
-            </a>
-            <a href="#" class="emp-iconlink" aria-label="Account">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span class="visually-hidden">Account</span>
-            </a>
-            <button type="button" class="emp-cartpill" data-cart-open aria-label="Open cart">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
-              <span class="emp-cartpill__label">Cart</span>
-              <span class="emp-cartpill__count" data-cart-count>0</span>
-            </button>
-            <button class="emp-burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-menu-toggle>
-              <span></span><span></span><span></span>
-            </button>
-          </div>
-        </nav>
-      </div>
-
-      <!-- Categories row (desktop) -->
-      <div class="emp-catbar">
-        <div class="container">
-          <ul class="emp-catbar__list" aria-label="Shop categories">
-            <li><a href="#categories" class="is-current"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> All Categories</a></li>
-            <li><a href="#products" data-filter-link="electronics">Electronics</a></li>
-            <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
-            <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
-            <li><a href="#products" data-filter-link="sports">Sports</a></li>
-            <li><a href="#products" data-filter-link="beauty">Beauty</a></li>
-            <li><a href="#deals" class="emp-catbar__deal">Deals</a></li>
-          </ul>
-        </div>
-      </div>
+    <header>
+    
     </header>
 
     <!-- Mobile menu -->
@@ -104,11 +17,11 @@
       <nav aria-label="Mobile categories">
         <ul class="emp-mobile__list">
           <li><a href="#categories">All Categories</a></li>
-          <li><a href="#products" data-filter-link="electronics">Electronics</a></li>
-          <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
-          <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
-          <li><a href="#products" data-filter-link="sports">Sports</a></li>
-          <li><a href="#products" data-filter-link="beauty">Beauty</a></li>
+          {% for category in categories %}
+            {% if category.title != "All" %}
+            <li><a href="#products" data-filter-link="{{category.title}}">{{category.title}}</a></li>
+            {% endif %}
+            {% endfor %}
           <li><a href="#deals">Deals</a></li>
         </ul>
       </nav>
@@ -180,31 +93,13 @@
             <a href="#products" class="section__link">View all products →</a>
           </div>
           <div class="cats">
+            {% for category in categories %}
             <a href="#products" class="cat reveal" data-filter-link="electronics">
-              <span class="cat__img"><img src="{% static "img/cat-electronics.jpg" %}" width="200" height="200" loading="lazy" alt="Over-ear headphones"></span>
-              <span class="cat__name">Electronics</span>
-              <span class="cat__count">320+ items</span>
+              <span class="cat__img"><img src="{{ category.image.url }}" width="200" height="200" loading="lazy" alt="{{category.title}}"></span>
+              <span class="cat__name">{{category.title}}</span>
+              <span class="cat__count">{{category.number_of_product}}+ items</span>
             </a>
-            <a href="#products" class="cat reveal" data-filter-link="home">
-              <span class="cat__img"><img src="{% static "img/cat-home.jpg" %}" width="200" height="200" loading="lazy" alt="A ceramic table lamp"></span>
-              <span class="cat__name">Home &amp; Living</span>
-              <span class="cat__count">540+ items</span>
-            </a>
-            <a href="#products" class="cat reveal" data-filter-link="fashion">
-              <span class="cat__img"><img src="{% static "img/cat-fashion.jpg" %}" width="200" height="200" loading="lazy" alt="A folded leather wallet"></span>
-              <span class="cat__name">Fashion</span>
-              <span class="cat__count">780+ items</span>
-            </a>
-            <a href="#products" class="cat reveal" data-filter-link="sports">
-              <span class="cat__img"><img src="{% static "img/cat-sports.jpg" %}" width="200" height="200" loading="lazy" alt="A pair of running shoes"></span>
-              <span class="cat__name">Sports</span>
-              <span class="cat__count">410+ items</span>
-            </a>
-            <a href="#products" class="cat reveal" data-filter-link="beauty">
-              <span class="cat__img"><img src="{% static "img/cat-beauty.jpg" %}" width="200" height="200" loading="lazy" alt="A glass serum dropper bottle"></span>
-              <span class="cat__name">Beauty</span>
-              <span class="cat__count">260+ items</span>
-            </a>
+            {% endfor %}
             <a href="#deals" class="cat cat--deal reveal">
               <span class="cat__img"><img src="{% static "img/cat-deals.jpg" %}" width="200" height="200" loading="lazy" alt="A gift box with a sale tag"></span>
               <span class="cat__name">Deals</span>
@@ -216,24 +111,25 @@
 
       <!-- Deal of the day -->
       <section class="section deal" id="deals" aria-labelledby="deal-h">
+        {%for dailydeal in dailydeals%}
         <div class="container">
           <div class="deal__card reveal">
             <div class="deal__media">
-              <img src="{% static "img/deal-earbuds.jpg" %}" width="520" height="440" loading="lazy" alt="Orbit Pro wireless earbuds with charging case">
+              <img src="{{dailydeal.product.image.url}}" width="520" height="440" loading="lazy" alt="{{dailydeal.product.title}}">
               <span class="deal__flag">Deal of the day</span>
             </div>
             <div class="deal__body">
               <p class="eyebrow eyebrow--light">Today only · while stocks last</p>
-              <h2 class="deal__title" id="deal-h">Orbit Pro Wireless Earbuds</h2>
+              <h2 class="deal__title" id="deal-h">{{dailydeal.product.title}}</h2>
               <div class="deal__rating" aria-label="Rated 4.9 out of 5">
                 <span class="stars" style="--rate:98%" aria-hidden="true"></span>
                 <span class="deal__reviews">4.9 (2,140 reviews)</span>
               </div>
-              <p class="deal__desc">Active noise cancelling, 36-hour battery with the case, and a secure sport fit. Our lowest price of the season — only for the next few hours.</p>
+              <p class="deal__desc">{{dailydeal.product.description}}</p>
               <div class="deal__price">
-                <span class="price-now">$59.00</span>
-                <span class="price-was">$99.00</span>
-                <span class="price-save">Save 40%</span>
+                <span class="price-now">${{dailydeal.sell_price}}</span>
+                <span class="price-was">${{dailydeal.og_price}}</span>
+                <span class="price-save">Save {{dailydeal.discount}}%</span>
               </div>
               <div class="deal__count" role="timer" aria-live="off" aria-label="Time remaining on this deal">
                 <div class="cd" data-countdown>
@@ -253,10 +149,11 @@
                 data-id="orbit-pro"
                 data-name="Orbit Pro Wireless Earbuds"
                 data-price="59.00"
-                data-img="{% static "img/deal-earbuds.jpg" %}">Add to cart · $59.00</button>
+                data-img="{{dailydeal.product.image.url}}">Add to cart · $59.00</button>
             </div>
           </div>
         </div>
+        {% endfor %}
       </section>
 
       <!-- Featured products -->
@@ -620,100 +517,4 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="foot">
-      <div class="container">
-        <div class="foot__top">
-          <div class="foot__brandcol">
-            <a class="emp-brand emp-brand--foot" href="index.html" aria-label="Emporium home">
-              <span class="emp-brand__mark" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><path d="M4 8h18l-1.6 9.2a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6L4 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a4 4 0 0 1 8 0V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <span class="emp-brand__name">Emporium</span>
-            </a>
-            <p class="foot__blurb">The everything store for people who like a good deal — electronics, home, fashion, sports and beauty, shipped fast and fairly priced.</p>
-            <ul class="foot__social" aria-label="Social media">
-              <li><a href="#" aria-label="Emporium on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.4L23 22h-6.8l-5.3-6.9L4.8 22H2l7.8-9L1.5 2h6.9l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 4H5.6l10.9 16Z"/></svg></a></li>
-              <li><a href="#" aria-label="Emporium on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a></li>
-              <li><a href="#" aria-label="Emporium on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5.5h-3c-2.2 0-4 1.8-4 4V12H7v3.5h3V22h3.5v-6.5H16l.5-3.5h-3v-1.7c0-.7.5-1.3 1.3-1.3Z"/></svg></a></li>
-              <li><a href="#" aria-label="Emporium on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M11 9.5v5l4-2.5-4-2.5Z" fill="currentColor"/></svg></a></li>
-            </ul>
-          </div>
-          <div class="foot__links">
-            <div class="foot__col">
-              <h3>Shop</h3>
-              <ul>
-                <li><a href="#products" data-filter-link="electronics">Electronics</a></li>
-                <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
-                <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
-                <li><a href="#products" data-filter-link="sports">Sports</a></li>
-                <li><a href="#deals">Today's deals</a></li>
-              </ul>
-            </div>
-            <div class="foot__col">
-              <h3>Help</h3>
-              <ul>
-                <li><a href="#">Track your order</a></li>
-                <li><a href="#">Shipping &amp; delivery</a></li>
-                <li><a href="#">Returns &amp; refunds</a></li>
-                <li><a href="#">Size guides</a></li>
-                <li><a href="#">Contact support</a></li>
-              </ul>
-            </div>
-            <div class="foot__col">
-              <h3>Company</h3>
-              <ul>
-                <li><a href="#">About Emporium</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Sustainability</a></li>
-                <li><a href="#">Affiliates</a></li>
-                <li><a href="#">Press</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="foot__bottom">
-          <p>&copy; 2026 Emporium. All rights reserved. Free <a href="https://uicookies.com/free-html-website-templates/">Bootstrap templates</a> by uiCookies.</p>
-          <ul class="foot__pay" aria-label="Accepted payment methods">
-            <li>Visa</li><li>Mastercard</li><li>Amex</li><li>PayPal</li><li>Apple&nbsp;Pay</li>
-          </ul>
-        </div>
-      </div>
-    </footer>
-
-    <!-- Cart drawer -->
-    <div class="cart-overlay" data-cart-overlay hidden></div>
-    <aside class="cart" id="cartDrawer" aria-label="Shopping cart" aria-modal="true" role="dialog" aria-hidden="true" tabindex="-1">
-      <div class="cart__head">
-        <h2 class="cart__title">Your cart <span data-cart-count-text>(0)</span></h2>
-        <button type="button" class="cart__close" data-cart-close aria-label="Close cart">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="cart__ship" data-ship-wrap>
-        <p class="cart__shipmsg" data-ship-msg>Add <strong>$49.00</strong> more for free shipping</p>
-        <div class="cart__shipbar"><span data-ship-bar style="width:0%"></span></div>
-      </div>
-      <ul class="cart__items" data-cart-items></ul>
-      <div class="cart__empty" data-cart-empty>
-        <p>Your cart is empty.</p>
-        <button type="button" class="btn-emp btn-emp--ghost" data-cart-close>Start shopping</button>
-      </div>
-      <div class="cart__foot" data-cart-foot hidden>
-        <div class="cart__subtotal">
-          <span>Subtotal</span>
-          <strong data-cart-subtotal>$0.00</strong>
-        </div>
-        <p class="cart__note">Shipping &amp; taxes calculated at checkout.</p>
-        <button type="button" class="btn-emp btn-emp--primary btn-emp--block">Checkout</button>
-        <button type="button" class="cart__continue" data-cart-close>Continue shopping</button>
-      </div>
-    </aside>
-
-    <!-- Toasts -->
-    <div class="toasts" data-toasts aria-live="polite" aria-atomic="false"></div>
-
-    <script src="{% static "js/vendor/bootstrap.bundle.min.js" %}"></script>
-    <script src="{% static "js/main.js" %}"></script>
-  </body>
-</html>
+    {% endblock %}

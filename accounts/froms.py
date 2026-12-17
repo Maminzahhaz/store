@@ -47,3 +47,37 @@ class RegisterForm(forms.ModelForm):
         'class': 'form-control',
         'placeholder': 'Enter your password again'
         })
+
+
+class ProfileForm(forms.ModelForm):
+
+    class Meta:
+        model = User
+        fields = ["username", "first_name", "last_name", "email", "password", "user_image"]
+
+    def init(self, *args, **kwargs):
+        self.fields['username'].widget.attrs.update({
+        'class': 'form-control',
+        'placeholder': 'Enter your username'
+        })
+        self.fields['first_name'].widget.attrs.update({
+        'class': 'form-control',
+        'placeholder': 'Enter your firstname'
+        })
+        self.fields['last_name'].widget.attrs.update({
+        'class': 'form-control',
+        'placeholder': 'Enter your lastname'
+        })
+        self.fields['email'].widget.attrs.update({
+        'class': 'form-control',
+        'placeholder': 'Enter your email'
+        })
+        self.fields['password'].widget.attrs.update({
+        'class': 'form-control',
+        'placeholder': 'Enter your password'
+        })
+        self.fields['user_image'].widget.attrs.update({
+        'class': 'form-control',
+        'placeholder': 'Enter your user image'
+        })
+        

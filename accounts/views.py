@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.views import View
 from django.views.generic.edit import FormView
-from .froms import LoginForm, RegisterForm
+from .froms import LoginForm, RegisterForm, ProfileForm
 from django.contrib.auth import authenticate, login, logout
 from django.urls import reverse_lazy
 from .models import User
@@ -66,7 +66,6 @@ class logoutView(View):
         return redirect("home:home")
 
 class ProfileView(View):
-    
     def get(self, request):
-
-        return render(request, "accounts/profile.html", {})
+        form = ProfileForm()
+        return render(request, "accounts/profile.html", {"profile_form" : form})

@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="products-section">
+
+    <div class="products-header">
+        <div>
+            <h1>Our Products</h1>
+            <p>Explore our latest collection.</p>
+        </div>
+    </div>
+
+    <div class="products-grid">
+
+        {% for product in products %}
+
+            <article class="product-card">
+
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.title }}">
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p class="product-description">
+                        {{ product.description|truncatewords:12 }}
+                    </p>
+
+                    <div class="product-footer">
+                        <span class="product-price">
+                            ${{ product.price }}
+                        </span>
+
+                        <a href="{{ product.get_absolute_url }}">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <p>No products available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    {% if is_paginated %}
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}
