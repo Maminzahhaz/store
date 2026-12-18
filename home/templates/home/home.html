@@ -381,54 +381,18 @@
             </div>
           </div>
           <div class="scroller" data-scroller tabindex="0" role="group" aria-label="Best sellers, scrollable">
+            {% for product in products %}
+            {% if product.weeks_best_seller %}
             <article class="scard">
-              <a href="product.html" class="scard__img"><img src="{% static "img/best-speaker.jpg" %}" width="240" height="240" loading="lazy" alt="Portable Bluetooth speaker in forest green"></a>
+              <a href="product.html" class="scard__img"><img src="{{product.image.url}}" width="240" height="240" loading="lazy" alt="Portable Bluetooth speaker in forest green"></a>
               <div class="scard__body">
-                <h3 class="scard__title"><a href="product.html">Boom Mini Speaker</a></h3>
+                <h3 class="scard__title"><a href="product.html">{{product.title}}</a></h3>
                 <div class="pcard__rate"><span class="stars" style="--rate:96%" aria-hidden="true"></span><span class="pcard__rnum">4.8</span></div>
-                <span class="price-now">$45.00</span>
+                <span class="price-now">${{product.price}}</span>
               </div>
             </article>
-            <article class="scard">
-              <a href="product.html" class="scard__img"><img src="{% static "img/best-backpack.jpg" %}" width="240" height="240" loading="lazy" alt="Everyday commuter backpack in slate grey"></a>
-              <div class="scard__body">
-                <h3 class="scard__title"><a href="product.html">Transit Commuter Backpack</a></h3>
-                <div class="pcard__rate"><span class="stars" style="--rate:94%" aria-hidden="true"></span><span class="pcard__rnum">4.7</span></div>
-                <span class="price-now">$68.00</span>
-              </div>
-            </article>
-            <article class="scard">
-              <a href="product.html" class="scard__img"><img src="{% static "img/best-bottle.jpg" %}" width="240" height="240" loading="lazy" alt="Insulated stainless steel water bottle"></a>
-              <div class="scard__body">
-                <h3 class="scard__title"><a href="product.html">Hydra Insulated Bottle</a></h3>
-                <div class="pcard__rate"><span class="stars" style="--rate:92%" aria-hidden="true"></span><span class="pcard__rnum">4.6</span></div>
-                <span class="price-now">$24.00</span>
-              </div>
-            </article>
-            <article class="scard">
-              <a href="product.html" class="scard__img"><img src="{% static "img/best-keyboard.jpg" %}" width="240" height="240" loading="lazy" alt="Compact mechanical keyboard in white and grey"></a>
-              <div class="scard__body">
-                <h3 class="scard__title"><a href="product.html">Clack Mechanical Keyboard</a></h3>
-                <div class="pcard__rate"><span class="stars" style="--rate:98%" aria-hidden="true"></span><span class="pcard__rnum">4.9</span></div>
-                <span class="price-now">$79.00</span>
-              </div>
-            </article>
-            <article class="scard">
-              <a href="product.html" class="scard__img"><img src="{% static "img/best-planter.jpg" %}" width="240" height="240" loading="lazy" alt="Ceramic planter with a small potted plant"></a>
-              <div class="scard__body">
-                <h3 class="scard__title"><a href="product.html">Terra Ceramic Planter</a></h3>
-                <div class="pcard__rate"><span class="stars" style="--rate:90%" aria-hidden="true"></span><span class="pcard__rnum">4.5</span></div>
-                <span class="price-now">$32.00</span>
-              </div>
-            </article>
-            <article class="scard">
-              <a href="product.html" class="scard__img"><img src="{% static "img/best-sunglasses.jpg" %}" width="240" height="240" loading="lazy" alt="Classic tortoiseshell sunglasses"></a>
-              <div class="scard__body">
-                <h3 class="scard__title"><a href="product.html">Cove Polarized Sunglasses</a></h3>
-                <div class="pcard__rate"><span class="stars" style="--rate:94%" aria-hidden="true"></span><span class="pcard__rnum">4.7</span></div>
-                <span class="price-now">$52.00</span>
-              </div>
-            </article>
+            {% endif %}
+            {% endfor %}
           </div>
         </div>
       </section>
@@ -467,35 +431,27 @@
             </div>
           </div>
           <div class="tgrid">
+            {% for comment in comments %}
+            {% if comment.verified_buyer %}
             <figure class="tcard reveal">
               <div class="pcard__rate"><span class="stars" style="--rate:100%" aria-hidden="true"></span></div>
-              <blockquote class="tcard__quote">“Ordered a lamp and a coffee maker on Sunday and both arrived Tuesday. Everything was packed properly and the prices genuinely beat the big marketplaces.”</blockquote>
+              <blockquote class="tcard__quote">“{{comment.body}}”</blockquote>
               <figcaption class="tcard__who">
-                <img src="{% static "img/person-1.jpg" %}" width="52" height="52" loading="lazy" alt="Portrait of Danielle Osei">
-                <span><strong>Danielle Osei</strong>Verified buyer · Home &amp; Living</span>
+                {% if comment.user.user_image %}
+                    <img src="{{comment.user.user_image.url}}" width="52" height="52" loading="lazy" alt="{{comment.user.username}}">
+                {% else %}
+                    <img src="{% static 'img/default_image_for_user.png' %}" alt="Default Image">
+                {% endif %}
+                <span><strong>{{comment.user.username}}</strong>Verified buyer ·product:{{comment.product.title}}</span>
               </figcaption>
             </figure>
-            <figure class="tcard reveal">
-              <div class="pcard__rate"><span class="stars" style="--rate:100%" aria-hidden="true"></span></div>
-              <blockquote class="tcard__quote">“The Orbit earbuds were the deal of the day and I almost missed the countdown. So glad I didn't — the noise cancelling is better than pairs twice the price.”</blockquote>
-              <figcaption class="tcard__who">
-                <img src="{% static "img/person-2.jpg" %}" width="52" height="52" loading="lazy" alt="Portrait of Marcus Feld">
-                <span><strong>Marcus Feld</strong>Verified buyer · Electronics</span>
-              </figcaption>
-            </figure>
-            <figure class="tcard reveal">
-              <div class="pcard__rate"><span class="stars" style="--rate:90%" aria-hidden="true"></span></div>
-              <blockquote class="tcard__quote">“Returns were painless. A size didn't fit, I printed the label from my account, and the refund was back on my card within three days. That's why I keep coming back.”</blockquote>
-              <figcaption class="tcard__who">
-                <img src="{% static "img/person-3.jpg" %}" width="52" height="52" loading="lazy" alt="Portrait of Priya Raman">
-                <span><strong>Priya Raman</strong>Verified buyer · Fashion</span>
-              </figcaption>
-            </figure>
+            {% endif %}
+            {% endfor %}
           </div>
         </div>
       </section>
 
-      <!-- Newsletter -->
+      <!-- Newsletter
       <section class="news" aria-labelledby="news-h">
         <div class="container">
           <div class="news__card reveal">
@@ -513,7 +469,7 @@
             </form>
           </div>
         </div>
-      </section>
+      </section> -->
 
     </main>
 

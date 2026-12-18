@@ -31,12 +31,12 @@ class SocialMedia(models.Model):
         return f" {self.title}"
 
 class Footer(models.Model):
-
-    Company_name = models.CharField(max_length = 150)
+    title = models.CharField(max_length = 150, default = "main", unique = True)
+    companies = models.ManyToManyField(Company, related_name= "companies")
     adverting_text = models.TextField()
-    helps = models.ForeignKey(Help, related_name = "helps", on_delete = models.DO_NOTHING)
-    shops = models.ForeignKey(Shop, related_name = "shops", on_delete = models.DO_NOTHING)
-    socialmedias = models.ForeignKey(SocialMedia, related_name = "socialmedias", on_delete = models.DO_NOTHING)
+    helps = models.ManyToManyField(Help, related_name = "helps")
+    shops = models.ManyToManyField(Shop, related_name = "shops")
+    socialmedias = models.ManyToManyField(SocialMedia, related_name = "socialmedias")
     
     def __str__(self):
-        return f" {self.Company_name} : {self.adverting_text[:60]}"
+        return f" {self.title} : {self.adverting_text[:30]}"

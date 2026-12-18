@@ -19,20 +19,20 @@ class Category(models.Model):
 class Product(models.Model):
     categories = models.ManyToManyField(Category,related_name = "categories")
     title = models.CharField(max_length = 150)
-    slug = models.SlugField(blank=True, unique=True)
+    slug = models.SlugField(unique=True)
     description = models.TextField()
     number_of_products = models.PositiveIntegerField()
     color = models.CharField(max_length = 60)
     price = models.FloatField()
     image = models.ImageField(upload_to = "products/", default = "default/default_image_for_product.png")
     favorite = models.BooleanField(default = False, blank = True)
-
+    weeks_best_seller = models.BooleanField(default = False)
 
     def __str__(self):
         return f"{self.title} : {self.description[:50]}"
 
     def get_absolute_url(self):
-        return f"products/{self.slug}/"
+        return f"product/{self.slug}/"
 
 
 
