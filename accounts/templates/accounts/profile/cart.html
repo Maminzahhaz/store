@@ -1,0 +1,83 @@
+{% extends "accounts/profile/base_profile.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+{% load static %}
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block profile_content %}
+
+<div class="content-header">
+    <div>
+        <span class="eyebrow">YOUR SHOPPING</span>
+        <h2>Shopping Cart</h2>
+        <p>Review your items before checkout.</p>
+    </div>
+</div>
+
+<div class="cart-container">
+
+    {% if cart_items %}
+
+        <div class="cart-items">
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+                        <img src="{{ item.product.image.url }}"
+                             alt="{{ item.product.name }}">
+                    </div>
+
+                    <div class="cart-item-info">
+                        <h3>{{ item.product.name }}</h3>
+                        <p>{{ item.product.price }}</p>
+                        <span>Quantity: {{ item.quantity }}</span>
+                    </div>
+
+                    <div class="cart-item-total">
+                        {{ item.total_price }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h3>Order Summary</h3>
+
+            <p>
+                Total:
+                <strong>{{ cart_total }}</strong>
+            </p>
+
+            <a href="#" class="primary-btn">
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <span>🛒</span>
+            <h3>Your cart is empty</h3>
+            <p>You haven't added any products yet.</p>
+
+            <a href="{% url 'home:home' %}" class="primary-btn">
+                Continue Shopping
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

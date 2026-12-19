@@ -81,3 +81,23 @@ class ProfileForm(forms.ModelForm):
         'placeholder': 'Enter your user image'
         })
         
+
+class PasswordForm(forms.Form):
+    current_password = forms.CharField(max_length = 150,
+    widget = forms.PasswordInput(attrs = {
+        "class" : "form-control",
+        "placeholder" : "Enter your current password"
+    }))
+    
+    new_password = forms.CharField(max_length = 150,
+    widget = forms.PasswordInput(attrs = {
+        "class" : "form-control",
+        "placeholder" : "Enter your new password"
+    }))
+
+    confrim_new_password = forms.CharField(max_length = 150,
+    widget = forms.PasswordInput(attrs = {
+        "class" : "form-control",
+        "placeholder" : "Enter your new password again"
+    }))
+    

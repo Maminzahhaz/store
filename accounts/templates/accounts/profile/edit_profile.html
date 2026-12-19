@@ -1,0 +1,64 @@
+{% extends "accounts/profile/base_profile.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+{% load static %}
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block profile_content %}
+
+<div class="content-header">
+    <div>
+        <span class="eyebrow">ACCOUNT SETTINGS</span>
+        <h2>Edit Profile</h2>
+        <p>Manage and update your personal information.</p>
+    </div>
+</div>
+
+<form method="POST"
+      enctype="multipart/form-data"
+      class="profile-form">
+
+    {% csrf_token %}
+
+    <div class="form-section">
+
+        <h3>Personal Information</h3>
+
+        <div class="form-grid">
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="primary-btn">
+            Save Changes
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}
+

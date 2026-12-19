@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Account{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'css/profile/base_profile.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="profile-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="profile-sidebar">
+
+        <div class="profile-user">
+
+            <div class="profile-avatar">
+                {% if request.user.user_image %}
+                    <img src="{{ request.user.user_image.url }}"
+                         alt="Profile">
+                {% else %}
+                    <img src="{% static 'image/default-user.png' %}"
+                         alt="Profile">
+                {% endif %}
+            </div>
+
+            <h3>
+                {{ request.user.get_full_name|default:request.user.username }}
+            </h3>
+
+            <p>{{ request.user.email }}</p>
+
+        </div>
+
+        <nav class="profile-nav">
+
+            <a href="{% url 'accounts:editprofile' %}"
+               class="nav-item {% if active_page == 'edit' %}active{% endif %}">
+                <span>👤</span>
+                <span>Edit Profile</span>
+            </a>
+
+            <a href="{% url 'accounts:changepassword' %}"
+               class="nav-item {% if active_page == 'password' %}active{% endif %}">
+                <span>🔒</span>
+                <span>Change Password</span>
+            </a>
+
+            <a href="{% url 'accounts:cart' %}"
+               class="nav-item {% if active_page == 'cart' %}active{% endif %}">
+                <span>🛒</span>
+                <span>Shopping Cart</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{% url 'home:home' %}" class="back-store">
+                ← Back to Store
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <section class="profile-content">
+
+        {% block profile_content %}
+        {% endblock %}
+
+    </section>
+
+</div>
+
+{% endblock %}

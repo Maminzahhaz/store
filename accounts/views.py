@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.views import View
 from django.views.generic.edit import FormView
-from .froms import LoginForm, RegisterForm, ProfileForm
+from .froms import LoginForm, RegisterForm, ProfileForm, PasswordForm
 from django.contrib.auth import authenticate, login, logout
 from django.urls import reverse_lazy
 from .models import User
@@ -61,11 +61,59 @@ class RegisterView(FormView):
 
 class logoutView(View):
 
+    
+    def dispatch(self, request, *args, **kwargs):
+
+        if not request.user.is_authenticated:
+            return redirect("home:home")
+
+        return super().dispatch(request, *args, **kwargs)
+
     def get(self, request):
         logout(request)
         return redirect("home:home")
 
-class ProfileView(View):
+
+class EditProfileView(FormView):
+
+    def dispatch(self, request, *args, **kwargs):
+
+        if not request.user.is_authenticated:
+            return redirect("home:home")
+
+        return super().dispatch(request, *args, **kwargs)
+
+    template_name = "accounts/profile/edit_profile.html"
+    form_class = ProfileForm
+    success_url = reverse_lazy("accounts:editprofile")
+
+class ChangePasswordView(FormView):
+
+    def dispatch(self, request, *args, **kwargs):
+
+        if not request.user.is_authenticated:
+            return redirect("home:home")
+        return super().dispatch(request, *args, **kwargs)
+
+    template_name = "accounts/profile/change_password.html"
+    form_class = PasswordForm
+    success_url = reverse_lazy("accounts:changepassword")
+
+    # def form_valid(self,form):
+    #     user = request.user
+    #     current_password = form.cleaned_data.get("current_password")
+    #     new_password = form.cleaned_date.get("new_password")
+    #     confrim_new_password = form.cleaned_data.get("confrim_new_password")
+    #     if current_password == user.password:
+    #         if confrim_new_password == new_password:
+    #             return redirect("accounts:change_password")
+
+    #     form.add_error(None, "the current password is incorrect or new password and confrim new password doesn't mach")
+    #     return self.form_invalid(form)
+
+
+class CartView(View):
+    
     def get(self, request):
-        form = ProfileForm()
-        return render(request, "accounts/profile.html", {"profile_form" : form})
+
+        return render(request, "accounts/profile/cart.html")
